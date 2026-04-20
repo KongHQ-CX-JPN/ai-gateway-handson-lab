@@ -1,0 +1,2 @@
+config/kong/certs/cluster.*
+.env

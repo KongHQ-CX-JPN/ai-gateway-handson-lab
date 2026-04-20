@@ -1,0 +1,59 @@
+_format_version: "3.0"
+
+services:
+  - name: llm-service
+    url: https://httpbin.org
+    routes:
+      - name: llm-route
+        protocols: [http, https]
+        paths:
+          - /v1/chat
+        strip_path: true
+
+plugins:
+  - name: ai-proxy-advanced
+    route: llm-route
+    config:
+      targets:
+        - model:
+            name: gpt-4o-mini
+            provider: openai
+            options:
+              temperature: 0
+          route_type: llm/v1/chat
+          auth:
+            header_name: Authorization
+            header_value: Bearer ${{ env "DECK_OPENAI_API_KEY" }}
+          logging:
+            log_payloads: true
+            log_statistics: true
+  - name: ai-rate-limiting-advanced
+    route: llm-route
+    config:
+      tokens_count_strategy: total_tokens # completion_tokens, cost, prompt_tokens
+      llm_providers:
+        - name: openai
+          limit:
+            - 100
+          window_size:
+            - 60
+      strategy: redis
+      sync_rate: 0
+      namespace: rate-limiting
+      redis:
+        host: kong-redis
+      identifier: ip
+  - name: opentelemetry
+    config:
+      traces_endpoint: http://otel-collector:4318/v1/traces
+      logs_endpoint: http://otel-collector:4318/v1/logs
+      access_logs_endpoint: http://otel-collector:4318/v1/logs
+      metrics:
+        endpoint: http://otel-collector:4318/v1/metrics
+        push_interval: 20
+        enable_ai_metrics: true
+        enable_bandwidth_metrics: true
+        enable_latency_metrics: true
+        enable_request_metrics: true
+        enable_upstream_health_metrics: true
+        enable_consumer_attribute: true
