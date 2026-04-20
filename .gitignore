@@ -1,2 +1,3 @@
 config/kong/certs/cluster.*
 .env
+mise.toml
