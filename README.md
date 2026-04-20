@@ -1,6 +1,6 @@
 # Kong AI Gateway Features
 
-Kong AI Gateway の各種機能を検証するためのローカル開発環境です。Docker Compose を用いて Kong Gateway（データプレーン）と観測基盤（OpenTelemetry Collector / Langfuse / Prometheus / Loki / Tempo / Grafana）を一括起動できます。
+Kong AI Gateway の各種機能を検証するためのローカル開発環境です。Docker Compose を用いて Kong Gateway（データプレーン）とオブザーバビリティ基盤（OpenTelemetry Collector / Langfuse / Prometheus / Loki / Tempo / Grafana）を一括起動できます。
 
 ## 前提条件
 
@@ -84,19 +84,19 @@ deck gateway sync
 
 ### シナリオの一覧
 
-| ファイル                          | 検証内容                                             |
-| --------------------------------- | ---------------------------------------------------- |
-| `01-semantic-routing.yaml`        | セマンティックルーティング                           |
-| `02-least-connection.yaml`        | 最小コネクション数によるロードバランシング           |
-| `03-lowest-latency.yaml`          | 最低レイテンシーによるロードバランシング             |
-| `04-round-robin.yaml`             | ラウンドロビンによるロードバランシング               |
-| `05-consistent-hashing.yaml`      | 一貫性ハッシュ（セッションアフィニティ）ルーティング |
-| `06-lowest-usage.yaml`            | 最低使用量によるロードバランシング                   |
-| `07-priority-routing.yaml`        | 優先度ベースのルーティング                           |
-| `08-mcp-conversion-listener.yaml` | MCP（Model Context Protocol）変換リスナー            |
-| `09-mcp-passthrough-listener.yaml` | MCP パススルーリスナー                              |
-| `10-mcp-listener.yaml`            | MCP リスナー                                         |
-| `11-mcp-with-acl.yaml`            | ACL 付き MCP                                         |
-| `12-ai-rate-limiting-advanced.yaml` | トークンベースの AI レート制限                     |
+| ファイル                            | 検証内容                                             |
+| ----------------------------------- | ---------------------------------------------------- |
+| `01-semantic-routing.yaml`          | セマンティックルーティング                           |
+| `02-least-connection.yaml`          | 最小コネクション数によるロードバランシング           |
+| `03-lowest-latency.yaml`            | 最低レイテンシーによるロードバランシング             |
+| `04-round-robin.yaml`               | ラウンドロビンによるロードバランシング               |
+| `05-consistent-hashing.yaml`        | 一貫性ハッシュ（セッションアフィニティ）ルーティング |
+| `06-lowest-usage.yaml`              | 最低使用量によるロードバランシング                   |
+| `07-priority-routing.yaml`          | 優先度ベースのルーティング                           |
+| `08-mcp-conversion-listener.yaml`   | MCP（Model Context Protocol）変換リスナー            |
+| `09-mcp-passthrough-listener.yaml`  | MCP パススルーリスナー                               |
+| `10-mcp-listener.yaml`              | MCP リスナー                                         |
+| `11-mcp-with-acl.yaml`              | ACL 付き MCP                                         |
+| `12-ai-rate-limiting-advanced.yaml` | トークンベースの AI レート制限                       |
 
 また、確認方法や詳細な説明については、`docs/`以下のドキュメントを参照してください。
